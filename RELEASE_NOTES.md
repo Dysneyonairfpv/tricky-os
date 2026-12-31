@@ -23,7 +23,7 @@ Download the zip below and start with `READ THIS FIRST.pdf` in folder 1. Pre bet
 - Cloud trails, a new spray when you fly backwards, and faster animations near top speed
 
 ### Good to know
-Version 1.3 has been flown on the Matrix 1S 5IN1 II (BMI270) and the GOKU F405 (ICM42688P). Other gyros on those boards are not test-flown. Own logos haven't been tried on a real drone yet.
+Version 1.3 has been flown on the Matrix 1S 5IN1 II (BMI270) and the GOKU F405 (ICM42688P). Other gyros on those boards are not test-flown. Own logos have only been tried on one drone so far.
 
 Scores are saved about a second after you have landed and disarmed, so wait a few seconds before you unplug.
 

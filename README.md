@@ -80,7 +80,7 @@ Follow the guide for your board from start to finish. For the two beta boards th
 
 ## Your own logo
 
-Download [`make_your_logo.html`](logo-tool/make_your_logo.html) and open it in your browser. It turns a picture into a font for your drone, and your picture stays on your computer. Don't use the custom logo button in the Betaflight app, because it breaks the effects. Own logos haven't been tried on a real drone yet.
+Download [`make_your_logo.html`](logo-tool/make_your_logo.html) and open it in your browser. It turns a picture into a font for your drone, and your picture stays on your computer. Don't use the custom logo button in the Betaflight app, because it breaks the effects. Own logos are new and have only been tried on one drone so far.
 
 ## Beta status
 
