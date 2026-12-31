@@ -1,0 +1,10 @@
+--- a/configs/CRAZYBEE473/config.h
++++ b/configs/CRAZYBEE473/config.h
+@@ -30,6 +30,7 @@
+ #define USE_GYRO
+ #define USE_ACC_SPI_ICM42688P
+ #define USE_GYRO_SPI_ICM42688P
++#define USE_ACCGYRO_LSM6DSV16X
+ #define USE_FLASH
+ #define USE_FLASH_M25P16
+ #define USE_MAX7456

@@ -1,0 +1,1 @@
+inter-Regular.woff and inter-Bold.woff are cut-down copies of the Inter font (rsms.me/inter), SIL Open Font License 1.1.

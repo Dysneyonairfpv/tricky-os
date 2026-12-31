@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tricky OS logo maker</title>
+<meta name="claude:search" content="Turns a picture into an OSD font with your own startup logo for The Tricky OS on a drone. You choose a picture, adjust it, touch up pixels, watch the startup animation and save the .mcm font file. Pixel art look in slate grey, black and white. Also called a logo converter or OSD font maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Tricky;src:url(data:font/ttf;base64,@@TTF@@)}
+@font-face{font-family:TrickyTitle;src:url(data:font/ttf;base64,@@TTFT@@)}
+@font-face{font-family:InterDoc;src:url(data:font/woff;base64,@@INTER@@)}
+@font-face{font-family:InterDoc;font-weight:600 800;src:url(data:font/woff;base64,@@INTERB@@)}
+:root{--slate:#465564;--ink:#11161b;--line:#c9d0d6;--soft:#eef1f3;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.5 InterDoc,sans-serif}
+.in{max-width:1180px;margin:auto}
+header{background:var(--slate);color:#fff;padding:26px max(4vw,16px) 28px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;align-items:center}
+.top img{display:block;width:100%;max-width:520px;margin:0 0 22px;image-rendering:pixelated}
+h1{font:400 clamp(28px,4vw,42px)/1.12 TrickyTitle,sans-serif;margin:0 0 10px;word-spacing:3px}
+header p{margin:0;max-width:60ch}
+h2{font:400 23px/1.3 Tricky,sans-serif;margin:0}
+.hd{display:flex;gap:12px;align-items:center;margin:0 0 16px}
+.n{flex:none;width:32px;height:32px;background:var(--ink);color:#fff;font:17px/33px Tricky;text-align:center;text-indent:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:36px}
+#tv{display:block;width:100%;image-rendering:pixelated;background:#5f7896}
+.tv{background:var(--ink);padding:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+main{padding:34px max(4vw,16px) 34px}
+button,.file{font:400 16px/1.2 Tricky,sans-serif;min-height:44px;padding:10px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;border-radius:0}
+button:hover,.file:hover{background:var(--soft)}
+button[aria-pressed=true],.main{background:var(--ink);color:#fff}
+button[aria-pressed=true]:hover,.main:hover{background:var(--slate)}
+header button{border-color:#fff;background:transparent;color:#fff}
+header button:hover{background:#fff;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible,.file:focus-within{outline:3px solid var(--red);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+#drop.over{outline:4px dashed var(--red);outline-offset:-8px}
+#px{display:block;width:100%;image-rendering:pixelated;touch-action:none;cursor:crosshair;border:2px solid var(--ink)}
+label.s{display:grid;grid-template-columns:9.5em 1fr;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font:400 16px/1.2 Tricky,sans-serif}
+label.c{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font:400 16px/1.2 Tricky,sans-serif}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--slate)}
+input[type=range]::-moz-range-track{height:6px;background:var(--slate)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:26px;margin-top:-10px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:16px;height:26px;background:var(--ink);border:0;border-radius:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--ink);background:#fff;border-radius:0;cursor:pointer}
+input[type=checkbox]:checked{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+#msg{min-height:1.5em;margin:10px 0;font-weight:700}
+#msg.bad{color:var(--red)}
+.steps{padding:0 max(4vw,16px) 40px}
+.steps h2{margin:0 0 16px;padding-top:28px;border-top:3px solid var(--ink)}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:s;max-width:75ch}
+.steps li{counter-increment:s;position:relative;padding:3px 0 0 46px;margin:0 0 14px;min-height:32px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;background:var(--ink);color:#fff;font:17px/33px Tricky;text-align:center;text-indent:2px}
+.warn{background:var(--red);color:#fff;padding:16px 20px;margin:20px 0 0;max-width:75ch}
+.warn b{display:block;font:400 19px/1.3 Tricky,sans-serif;margin:0 0 4px}.warn p{margin:0}
+footer{background:var(--slate);color:#fff;font:14px/1.4 Tricky,sans-serif;padding:14px max(4vw,16px)}
+</style></head><body>
+<header><div class="in top"><div><img src="data:image/png;base64,@@TITLE@@" width="360" height="@@TITLEH@@" alt="Dysney.FPV, The Tricky OS V1.3"><h1>Make your own logo</h1><p>Turn a picture into a font for The Tricky OS V1.3. Your picture stays on this device, nothing is uploaded.</p></div>
+<div><div class="tv"><canvas id="tv" width="360" height="234" role="img" aria-label="Preview of the startup screen with your logo"></canvas></div>
+<div class="row" style="margin-bottom:0"><button id="again">Play startup</button><button id="blast">Play arming</button></div></div></div></header>
+<main id="drop"><div class="in g">
+<section><div class="hd"><span class="n">1</span><h2>Choose a picture</h2></div>
+<div class="row"><label class="file">Choose file<input id="file" type="file" accept="image/*"></label><span>or drop it on this page. PNG works best.</span></div>
+<label class="s">Size<input id="size" type="range" min="10" max="300" value="100"></label>
+<label class="s">Left or right<input id="x" type="range" min="-144" max="144" value="0"></label>
+<label class="s">Up or down<input id="y" type="range" min="-72" max="72" value="0"></label>
+<label class="s">White from<input id="thr" type="range" min="1" max="254" value="128"></label>
+<label class="c"><input id="bg" type="checkbox">Remove the background</label>
+<label class="c"><input id="inv" type="checkbox">Swap black and white</label>
+<label class="c"><input id="edge" type="checkbox" checked>Black edge around white</label>
+</section>
+<section><div class="hd"><span class="n">2</span><h2>Touch up and save</h2></div>
+<canvas id="px" width="1152" height="576" aria-label="Your logo, 144 by 72 pixels. Draw on it with the chosen pen"></canvas>
+<div class="row" role="group" aria-label="Pen"><button data-pen="2" aria-pressed="true">White</button><button data-pen="0" aria-pressed="false">Black</button><button data-pen="1" aria-pressed="false">Clear</button><button id="undo" disabled>Undo</button></div>
+<p style="margin:0">The sliders and boxes start from the picture again, so draw last.</p>
+<p id="msg" role="status"></p>
+<button id="save" class="main">Save font file</button>
+</section></div></main>
+<div class="steps"><div class="in"><h2>Put it on your drone</h2><ol>
+<li>Flash The Tricky OS V1.3 first. Older versions can't show your own logo.</li>
+<li>Connect the battery and keep a fan on the VTX. Props off.</li>
+<li>In the Betaflight app, open the OSD tab and click OSD Font Manager.</li>
+<li>Click Open Font File, choose <b>tricky_os_my_logo.mcm</b> and click Upload Font.</li>
+<li>Unplug the battery and the USB cable, then plug the battery in again.</li></ol>
+<div class="warn"><b>Don't use the logo button in Betaflight</b><p>The custom logo button in the Betaflight app overwrites the dust and cloud pictures.</p></div></div></div>
+<footer><div class="in">The Tricky OS V1.3 beta, by Dysney.FPV</div></footer>
+<script>
+{
+// The preview runs the firmware's own animation code (part of a modified Betaflight, GPL v3 or later),
+// compiled for the browser. The source is in the source folder of The Tricky OS.
+const raw=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const BASE=raw("@@FONT@@"),WASM=raw("@@WASM@@");
+const W=144,H=72,$=i=>document.getElementById(i),tv=$('tv').getContext('2d'),pc=$('px').getContext('2d');
+let font=BASE.slice(),logo=new Uint8Array(W*H).fill(1),img=null,pen=2,undo=[],fw=null,mode=1,t0=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// example logo until a picture is chosen
+{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.beginPath();
+ for(let i=0;i<10;i++){const r=i%2?10:22,a=i*Math.PI/5;g.lineTo(72+r*Math.sin(a),24-r*Math.cos(a))}g.fill();
+ g.font='900 28px Arial,sans-serif';g.textAlign='center';g.fillText('PILOT',72,68,138);img=c;}
+
+function convert(){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+  const small=img.width<=W&&img.height<=H,fit=small?1:Math.min((W-2)/img.width,(H-2)/img.height),k=fit*$('size').value/100;
+  let s=img,w=img.width,h=img.height;
+  while(w*k<w/2&&w*k>=1&&w>2&&h>2){const d=document.createElement('canvas');d.width=w>>1;d.height=h>>1;d.getContext('2d').drawImage(s,0,0,d.width,d.height);const f=d.width/w;s=d;w=d.width;h=d.height;if(w<=img.width*k*2)break}
+  g.imageSmoothingEnabled=k!==1;g.imageSmoothingQuality='high';
+  const dw=Math.max(1,Math.round(img.width*k)),dh=Math.max(1,Math.round(img.height*k));
+  g.drawImage(s,Math.round((W-dw)/2)+ +$('x').value,Math.round((H-dh)/2)+ +$('y').value,dw,dh);
+  const p=g.getImageData(0,0,W,H).data,out=new Uint8Array(W*H).fill(1),thr=+$('thr').value;
+  if($('bg').checked){ // from the borders inwards, everything that looks like the background
+    const x0=Math.max(0,Math.round((W-dw)/2)+ +$('x').value),y0=Math.max(0,Math.round((H-dh)/2)+ +$('y').value);
+    const x1=Math.min(W,x0+dw)-1,y1=Math.min(H,y0+dh)-1;
+    if(x0<=x1&&y0<=y1){const at=(y0*W+x0)*4,b=[p[at],p[at+1],p[at+2]],seen=new Uint8Array(W*H),q=[];
+    const near=i=>Math.abs(p[i*4]-b[0])+Math.abs(p[i*4+1]-b[1])+Math.abs(p[i*4+2]-b[2])<110;
+    for(let x=x0;x<=x1;x++)q.push([x,y0],[x,y1]);for(let y=y0;y<=y1;y++)q.push([x0,y],[x1,y]);
+    while(q.length){const[x,y]=q.pop(),i=y*W+x;if(x<x0||y<y0||x>x1||y>y1||seen[i]||!near(i))continue;seen[i]=1;p[i*4+3]=0;q.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}}
+  }
+  for(let i=0;i<W*H;i++)if(p[i*4+3]>=128){const l=.3*p[i*4]+.59*p[i*4+1]+.11*p[i*4+2];out[i]=(l>=thr)!==$('inv').checked?2:0}
+  if($('edge').checked){const a=out.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[y*W+x]===1)
+    for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)if(x+i>=0&&x+i<W&&y+j>=0&&y+j<H&&a[(y+j)*W+x+i]===2)out[y*W+x]=0}
+  logo=out;undo=[];show();
+}
+
+function buildFont(){
+  font=BASE.slice();
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const ch=160+Math.floor(y/18)*24+6+Math.floor(x/12),n=(y%18)*12+x%12,at=ch*54+(n>>2),sh=6-2*(n&3);
+    font[at]=font[at]&~(3<<sh)|logo[y*W+x]<<sh;
+  }
+}
+
+const COL=['#141414',null,'#fff'];
+function drawPixels(){
+  const s=8;pc.fillStyle='#5f7896';pc.fillRect(0,0,W*s,H*s);
+  for(let i=0;i<W*H;i++)if(logo[i]!==1){pc.fillStyle=COL[logo[i]];pc.fillRect(i%W*s,Math.floor(i/W)*s,s,s)}
+  pc.fillStyle='rgba(255,255,255,.13)';for(let x=1;x<W;x++)pc.fillRect(x*s,0,1,H*s);for(let y=1;y<H;y++)pc.fillRect(0,y*s,W*s,1);
+}
+function show(){
+  buildFont();drawPixels();$('undo').disabled=!undo.length;
+  const white=logo.reduce((n,v)=>n+(v===2),0),any=logo.some(v=>v!==1);
+  $('save').disabled=!any;$('msg').className=any&&white?'':'bad';
+  $('msg').textContent=!any?'The logo is empty. Make it bigger, or change "White from".':!white?'There is no white in the logo, so it is hard to see. Try "Swap black and white".':'Ready to save.';
+  if(fw){new Uint8Array(fw.memory.buffer,fw.fontAt(),font.length).set(font);fw.readFont()}
+  t0=performance.now()-(mode===1?6000:0);if(mode!==1)mode=1;paint(6000);
+}
+const glyph=(ch,cx,cy,d)=>{for(let n=0;n<216;n++){const v=font[ch*54+(n>>2)]>>(6-2*(n&3))&3;if(v&1)continue;const o=((cy*18+Math.floor(n/12))*360+cx*12+n%12)*4;d[o]=d[o+1]=d[o+2]=v?255:20}};
+function paint(t){
+  const im=tv.createImageData(360,234),d=im.data;for(let i=0;i<d.length;i+=4){d[i]=95;d[i+1]=120;d[i+2]=150;d[i+3]=255}
+  if(fw){fw.frame(mode,Math.floor(t));const c=new Uint8Array(fw.memory.buffer,fw.cellsAt(),390);for(let i=0;i<390;i++)if(c[i])glyph(c[i],i%30,Math.floor(i/30),d)}
+  else for(let r=0;r<4;r++)for(let c=0;c<12;c++)glyph(166+r*24+c,9+c,1+r,d);
+  tv.putImageData(im,0,0);
+}
+let running=false;
+function play(m){mode=m;t0=performance.now();if(!running){running=true;requestAnimationFrame(tick)}}
+function tick(now){let t=now-t0;const end=mode===1?5000:900;
+  if(t>=end){if(mode!==1){mode=1}running=false;paint(6000);return}paint(Math.max(0,t));requestAnimationFrame(tick)}
+
+async function load(f){
+  if(!f)return;
+  try{const b=await createImageBitmap(f);const c=document.createElement('canvas');const k=Math.min(1,1600/Math.max(b.width,b.height));
+    c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));const g=c.getContext('2d');g.drawImage(b,0,0,c.width,c.height);
+    const p=g.getImageData(0,0,c.width,c.height).data;let clear=false;for(let i=3;i<p.length;i+=4)if(p[i]<128){clear=true;break}
+    img=c;$('bg').checked=!clear;$('inv').checked=false;$('x').value=$('y').value=0;$('size').value=100;$('thr').value=128;$('edge').checked=false;convert();
+    let w=0,k2=0;for(const v of logo){w+=v===2;k2+=v===0}$('inv').checked=!clear&&w<k2*.8;   // a dark logo turns white by itself
+    $('edge').checked=true;convert();
+  }catch(e){$('msg').className='bad';$('msg').textContent='This file could not be opened as a picture. Try a PNG or JPG.'}
+}
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+for(const i of['size','x','y','thr','bg','inv','edge'])$(i).oninput=convert;
+const D=$('drop');for(const e of['dragover','dragleave','drop'])document.addEventListener(e,v=>{v.preventDefault();D.classList.toggle('over',e==='dragover');if(e==='drop')load(v.dataTransfer.files[0])});
+for(const b of document.querySelectorAll('[data-pen]'))b.onclick=()=>{pen=+b.dataset.pen;document.querySelectorAll('[data-pen]').forEach(o=>o.setAttribute('aria-pressed',o===b))};
+let last=null;
+const pos=e=>{const r=$('px').getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)]};
+const dot=([x,y])=>{if(x>=0&&y>=0&&x<W&&y<H)logo[y*W+x]=pen};
+$('px').onpointerdown=e=>{e.preventDefault();$('px').setPointerCapture(e.pointerId);undo.push(logo.slice());if(undo.length>50)undo.shift();last=pos(e);dot(last);drawPixels()};
+$('px').onpointermove=e=>{if(!last)return;const p=pos(e),n=Math.max(1,Math.abs(p[0]-last[0]),Math.abs(p[1]-last[1]));for(let i=1;i<=n;i++)dot([Math.round(last[0]+(p[0]-last[0])*i/n),Math.round(last[1]+(p[1]-last[1])*i/n)]);last=p;drawPixels()};
+$('px').onpointerup=$('px').onpointercancel=()=>{if(last){last=null;show()}};
+$('undo').onclick=()=>{if(undo.length){logo=undo.pop();show()}};
+$('again').onclick=()=>play(1);$('blast').onclick=()=>play(2);
+
+function mcm(){
+  const o=['MAX7456'];for(let c=0;c<256;c++){for(let i=0;i<54;i++)o.push(font[c*54+i].toString(2).padStart(8,'0'));for(let i=0;i<10;i++)o.push('01010101')}
+  return o.join('@@NL@@')+'@@END@@';
+}
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mcm()],{type:'application/octet-stream'}));a.download='tricky_os_my_logo.mcm';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').className='';$('msg').textContent='Saved as tricky_os_my_logo.mcm. It is in your downloads.'};
+convert();
+WebAssembly.instantiate(WASM,{}).then(r=>{fw=r.instance.exports;show();if(!calm)play(1)}).catch(()=>{$('again').disabled=$('blast').disabled=true});
+window.trickyTest={mcm,load,get font(){return font},get dysney(){return fw&&fw.isDysney()}};
+}
+</script></body></html>

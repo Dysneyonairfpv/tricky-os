@@ -1,0 +1,55 @@
+The Tricky OS is a modified version of Betaflight (changed December 2026), licensed under the GNU GPL v3 or later.
+See LICENSE. It comes with no warranty. If you pass the firmware on, pass this source folder on too.
+
+Each patch holds every change made to Betaflight. The Flywoo hex was made with its own patch, the other
+four with tricky_os_v1.3_source.patch. Both start from:
+  Betaflight commit e92c108873a876922ff8e07ef19b98a02d5a4ddb, board config commit 6703db5
+
+The hexes were made with arm-none-eabi-gcc 13.2.1. Betaflight asks for another version by default, so
+every make below needs GCC_REQUIRED_VERSION=13.2.1, or it stops with a compiler version error.
+
+The commands expect the files from this folder next to the betaflight folder. SOURCE_DATE_EPOCH sets the
+build time in the hex: Dec 30 2026 23:12:00 UTC, and 23:32:00 UTC for BETAFPVF4SX1280.
+
+
+1. GET THE SOURCE
+
+git clone https://github.com/betaflight/betaflight.git
+cd betaflight
+git checkout e92c108873a876922ff8e07ef19b98a02d5a4ddb
+git submodule update --init src/config lib/main/dronecan/libcanard
+git -C src/config checkout 6703db5
+export SOURCE_DATE_EPOCH=$(date -u -d "2026-12-30 23:12:00" +%s)
+
+
+2. FOUR BOARDS
+
+git apply ../tricky_os_v1.3_source.patch
+make GCC_REQUIRED_VERSION=13.2.1 BETAFPVG473_V2
+make GCC_REQUIRED_VERSION=13.2.1 BETAFPVG473
+
+git -C src/config apply ../../../CRAZYBEE473_board_file_on_config_6703db5.patch
+git -C src/config update-index --assume-unchanged configs/CRAZYBEE473/config.h
+make GCC_REQUIRED_VERSION=13.2.1 CRAZYBEE473
+
+git -C src/config apply ../../../BETAFPVF4SX1280_board_file_on_config_6703db5.patch
+git -C src/config update-index --assume-unchanged configs/BETAFPVF4SX1280/config.h
+SOURCE_DATE_EPOCH=$(date -u -d "2026-12-30 23:32:00" +%s) make GCC_REQUIRED_VERSION=13.2.1 BETAFPVF4SX1280 OPTIONS=USE_ELRSV3
+
+The two update-index lines hide the changed board file from git. Without them the build leaves out the
+"config rev" text, so the hex is not byte for byte the same. It makes no difference for flying.
+
+
+3. FLYWOOF405S_AIO
+
+This one has its own patch. First take the other patch out again. The patch also adds new files, such as
+score_flash.c, and git checkout leaves those behind, so git clean is needed too:
+
+git checkout -- .
+git clean -fd src
+git apply ../tricky_os_v1.3_source_FLYWOOF405S_AIO.patch
+make GCC_REQUIRED_VERSION=13.2.1 FLYWOOF405S_AIO
+
+
+The source of make_your_logo.html is in logo-tool/source in the repository, and in logo_page_source in the
+release zip, under the same licence.

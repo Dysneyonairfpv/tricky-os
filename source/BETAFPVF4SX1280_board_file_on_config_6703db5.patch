@@ -1,0 +1,12 @@
+diff --git a/configs/BETAFPVF4SX1280/config.h b/configs/BETAFPVF4SX1280/config.h
+index 35e12f4..13ac732 100644
+--- a/configs/BETAFPVF4SX1280/config.h
++++ b/configs/BETAFPVF4SX1280/config.h
+@@ -36,6 +36,7 @@
+ #define USE_FLASH
+ #define USE_FLASH_W25Q128FV
+ #define USE_MAX7456
++#define USE_OSD_LIGHT      // slower chip: no clouds in flight, less grit, calmer
+ #define USE_SMARTAUDIO_NOPULLDOWN
+ #define USE_RX_SPI
+ #define USE_RX_EXPRESSLRS
