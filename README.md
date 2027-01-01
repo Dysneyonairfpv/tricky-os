@@ -17,8 +17,8 @@ Connect USB, open the CLI in the Betaflight app and type `version`, then `status
 |---|---|---|---|---|
 | `BETAFPVG473_V2` | BETAFPV Matrix 1S 5IN1 II: Air65 II, Air75 II, Meteor65 Pro II, Meteor75 Pro II | BMI270. Not test-flown: ICM42688P, ICM42622P, LSM6DSK320X | Beta | [Read this first](docs/READ_THIS_FIRST.pdf) |
 | `FLYWOOF405S_AIO` | Flywoo GOKU F405 ERVT, analog: Firefly16 and 18 1S Nano Baby V3 Analog | ICM42688P. Not test-flown: BMI270, MPU6000 | Beta | [Read this first](docs/READ_THIS_FIRST.pdf), plus the [GOKU checks](docs/FLYWOO_GOKU_F405.pdf) |
-| `BETAFPVG473` | BETAFPV Matrix 1S 5IN1, first version, and Air 5IN1: Meteor75 Pro, Air65, Air75 | BMI270, ICM42688P | Pre beta | [Matrix, first version](docs/PRE_BETA_BETAFPVG473.pdf) |
-| `CRAZYBEE473` | Happymodel CrazyG473: Mobula6 2024 V3, Mobula8 UART ELRS V3. X14: ask for an OK first | ICM42688P. LSM6DSV16X is the least proven | Pre beta | [CrazyG473](docs/PRE_BETA_CRAZYBEE473.pdf) |
+| `BETAFPVG473` | BETAFPV Matrix 1S 5IN1, first version, and Air 5IN1: Meteor75 Pro (not the older F4 one), Air75, Air65 Champion. Air65 Racing or Freestyle with a separate receiver (Air 4IN1): ask for an OK first | BMI270, ICM42688P | Pre beta | [Matrix, first version](docs/PRE_BETA_BETAFPVG473.pdf) |
+| `CRAZYBEE473` | Happymodel CrazyG473: Mobula6 2024 V3. Mobula8 UART ELRS V3 has the X14 board: ask for an OK first. Not the "Ultra" board from January 2027 | ICM42688P. LSM6DSV16X is the least proven | Pre beta | [CrazyG473](docs/PRE_BETA_CRAZYBEE473.pdf) |
 | `BETAFPVF4SX1280` | BETAFPV Cetus X with built-in ExpressLRS, light version. Radio on ExpressLRS 3.x | BMI270 | Pre beta | [Cetus X](docs/PRE_BETA_BETAFPVF4SX1280.pdf) |
 
 - **Pre beta** means not properly flown yet. The Cetus X only had a short hover test, and the other two have never been flown. Only try it if you can fix your drone yourself.
