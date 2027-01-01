@@ -4,11 +4,11 @@
 
 > **Pre beta.** Nobody has flown this board with the Tricky OS yet. A mistake in the firmware can make your drone spin up, flip, fly away or drop out of the air. Only flash it if you can fix your drone yourself, at your own risk.
 
-- **Drones:** Mobula6 2024 V3. Mobula8 UART ELRS V3 has the X14 board: ask for an OK first
+- **Drones:** Mobula6 2024 V3. Not tested: Mobula8 UART ELRS V3, which has the X14 board
 - **Gyro:** ICM42688P. LSM6DSV16X is the least proven
 - **Analog only.** `status` must say `OSD: MAX7456`.
 - **Board name:** `version` must say exactly `CRAZYBEE473`. Another name or gyro? Don't flash, the wrong motors can spin.
-- Not for the "Ultra" board from January 2027. The pins in `resource` must match the guide.
+- Not for the "Ultra" board from January 2027. The pins in `resource` must match the guide. If the board name, gyro or pins don't match, don't flash.
 
 ## Files
 
