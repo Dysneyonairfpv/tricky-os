@@ -17,14 +17,15 @@ Connect USB, open the CLI in the Betaflight app and type `version`, then `status
 |---|---|---|---|---|
 | `BETAFPVG473_V2` | BETAFPV Matrix 1S 5IN1 II: Air65 II, Air75 II, Meteor65 Pro II, Meteor75 Pro II | BMI270. Not test-flown: ICM42688P, ICM42622P, LSM6DSK320X | Beta | [Read this first](docs/READ_THIS_FIRST.pdf) |
 | `FLYWOOF405S_AIO` | Flywoo GOKU F405 ERVT, analog: Firefly16 and 18 1S Nano Baby V3 Analog | ICM42688P. Not test-flown: BMI270, MPU6000 | Beta | [Read this first](docs/READ_THIS_FIRST.pdf), plus the [GOKU checks](docs/FLYWOO_GOKU_F405.pdf) |
-| `BETAFPVG473` | BETAFPV Matrix 1S 5IN1, first version, and Air 5IN1: Meteor75 Pro (not the older F4 one), Air75, Air65 Champion. Not tested: Air65 Racing and Freestyle with a separate receiver (Air 4IN1) | BMI270, ICM42688P | Pre beta | [Matrix, first version](docs/PRE_BETA_BETAFPVG473.pdf) |
-| `CRAZYBEE473` | Happymodel CrazyG473: Mobula6 2024 V3. Not tested: Mobula8 UART ELRS V3, which has the X14 board. Not the "Ultra" board from January 2027 | ICM42688P. LSM6DSV16X is the least proven | Pre beta | [CrazyG473](docs/PRE_BETA_CRAZYBEE473.pdf) |
+| `BETAFPVG473` | BETAFPV Matrix 1S 5IN1, first version, and Air 5IN1: Meteor75 Pro (not the older F4 one), Air75, Air65 Champion. Air65 Racing and Freestyle (Air 4IN1): not tried yet, see below | BMI270, ICM42688P | Pre beta | [Matrix, first version](docs/PRE_BETA_BETAFPVG473.pdf) |
+| `CRAZYBEE473` | Happymodel CrazyG473: Mobula6 2024 V3. Mobula8 UART ELRS V3 (X14): not tried yet, see below. Not the "Ultra" board from January 2027 | ICM42688P. LSM6DSV16X is the least proven | Pre beta | [CrazyG473](docs/PRE_BETA_CRAZYBEE473.pdf) |
 | `BETAFPVF4SX1280` | BETAFPV Cetus X with built-in ExpressLRS, light version. Radio on ExpressLRS 3.x | BMI270 | Pre beta | [Cetus X](docs/PRE_BETA_BETAFPVF4SX1280.pdf) |
 
 - **Pre beta** means not properly flown yet. The Cetus X only had a short hover test, and the other two have never been flown. Only try it if you can fix your drone yourself.
 - **Analog only.** `status` must say `OSD: MAX7456`. HD drones (O4, HDZero, Walksnail) don't work, even if the board name matches. No OSD line? Some boards only start that chip on battery: props off, VTX antenna on, and check again.
+- **Air 4IN1 and X14:** not tried yet, and the wiring is not checked. Only flash if the board name, the gyro and all pins match. If not, don't flash.
 - **Another gyro than in the table, or no gyro name:** stop, don't flash.
-- The GOKU and the pre beta boards also need the right pins in `resource`. Their guides list them. If the board name, gyro or pins don't match, don't flash.
+- The GOKU and the pre beta boards also need the right pins in `resource`. Their guides list them.
 - The accelerometer must be on. Tricks need it.
 
 Another board? [What to send me](docs/WHAT_TO_SEND_ME.pdf) shows what I need to look at it.

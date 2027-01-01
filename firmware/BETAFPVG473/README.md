@@ -4,11 +4,12 @@
 
 > **Pre beta.** Nobody has flown this board with the Tricky OS yet. A mistake in the firmware can make your drone spin up, flip, fly away or drop out of the air. Only flash it if you can fix your drone yourself, at your own risk.
 
-- **Drones:** Meteor75 Pro (not the older F4 one), Air75, Air65 Champion. Not tested: Air65 Racing and Freestyle with a separate receiver (Air 4IN1)
+- **Drones:** Meteor75 Pro (not the older F4 one), Air75, Air65 Champion
+- **Air65 Racing and Freestyle (Air 4IN1):** not tried yet, and the wiring is not checked. Only flash if the board name, the gyro and all pins match. If not, don't flash.
 - **Gyro:** BMI270, ICM42688P
 - **Analog only.** `status` must say `OSD: MAX7456`.
 - **Board name:** `version` must say exactly `BETAFPVG473`. Another name or gyro? Don't flash, the wrong motors can spin.
-- The pins in `resource` must match the guide. If the board name, gyro or pins don't match, don't flash.
+- The pins in `resource` must match the guide.
 
 ## Files
 
