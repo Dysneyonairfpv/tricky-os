@@ -1,0 +1,48 @@
+# THE TRICKY OS V1.3 BETA, commands to paste in the CLI
+# For: BETAFPV Cetus X with built-in ExpressLRS
+# The PDF in this folder says when to use each block, follow it step by step.
+# Copy ONE block at a time, only the lines without a #. "save" restarts the drone.
+
+
+# --- Step 1: check your board, before flashing ---
+
+version
+status
+resource
+
+
+# --- Step 1: save the output of both to a file, before flashing ---
+
+diff all
+dump all
+
+
+# --- Step 2: check the build, after flashing ---
+
+version
+
+
+# --- Step 3: put these just above "save" in the copy of your own settings ---
+
+feature OSD
+feature TELEMETRY
+
+
+# --- Step 3: after unplugging and plugging in again ---
+
+status
+get motor_idle
+get motor_output_reordering
+get align_board
+get yaw_motors_reversed
+
+
+# --- Step 3: ONLY if the app shows no OSD tab ---
+
+feature OSD
+save
+
+
+# --- Step 4: after calibrating ---
+
+get acc_calibration

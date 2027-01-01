@@ -33,6 +33,8 @@ Another board? [What to send me](docs/WHAT_TO_SEND_ME.pdf) shows what I need to 
 
 Get the zip from the [website](https://dysneyonairfpv.github.io/tricky-os/) or the [Releases page](../../releases). It has the firmware for all five boards, the font, the logo page, the guides and the source.
 
+Only want the files for your board? They are also in the [firmware folder](firmware), one folder per board name.
+
 ## What it does
 
 | Effect | When you see it |

@@ -1,0 +1,4 @@
+# Keep firmware and font files byte for byte the same on every computer
+*.hex -text
+*.mcm -text
+*.patch -text

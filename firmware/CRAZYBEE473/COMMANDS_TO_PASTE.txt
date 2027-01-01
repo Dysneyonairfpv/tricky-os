@@ -1,0 +1,52 @@
+# THE TRICKY OS V1.3 BETA, commands to paste in the CLI
+# For: Happymodel CrazyG473 and X14
+# The PDF in this folder says when to use each block, follow it step by step.
+# Copy ONE block at a time, only the lines without a #. "save" restarts the drone.
+
+
+# --- Step 1: check your board, before flashing ---
+
+version
+status
+resource
+
+
+# --- Step 2: save the output of both to a file, before flashing ---
+
+diff all
+dump all
+
+
+# --- Step 3: check the build, after flashing ---
+
+version
+
+
+# --- Step 4: after pasting your own settings, always do this ---
+
+feature OSD
+feature TELEMETRY
+save
+
+
+# --- Step 4: after unplugging and plugging in again ---
+
+status
+get align
+get yaw_motors_reversed
+get motor_pwm_protocol
+get dshot_bidir
+
+
+# --- Step 4: ONLY if "status" does not say OSD: MAX7456, camera is NTSC ---
+
+set osd_displayport_device = MAX7456
+set vcd_video_system = NTSC
+save
+
+
+# --- Step 4: ONLY if "status" does not say OSD: MAX7456, camera is PAL ---
+
+set osd_displayport_device = MAX7456
+set vcd_video_system = PAL
+save
