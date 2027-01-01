@@ -4,7 +4,7 @@
 
 **Betaflight for 1S whoops, with trick scores, combos and crash screams in your OSD.** By Dysney.FPV.
 
-> **This is beta firmware, and every board needs its own file.** The wrong file can spin the wrong motors.
+> **Every board needs its own file.** The wrong file can spin the wrong motors.
 > Go by the board name in the CLI, not by the name of the drone. Not on the list, or not sure? Don't flash.
 >
 > **Version 1.3 has been flown on two boards:** the Matrix 1S 5IN1 II with the BMI270 and the GOKU F405 with the ICM42688P.
@@ -15,12 +15,13 @@ Connect USB, open the CLI in the Betaflight app and type `version`, then `status
 
 | Board name in `version` | For | Gyros you can flash | Status | Guide |
 |---|---|---|---|---|
-| `BETAFPVG473_V2` | BETAFPV Matrix 1S 5IN1 II: Air65 II, Air75 II, Meteor65 Pro II, Meteor75 Pro II | BMI270. Not test-flown: ICM42688P, ICM42622P, LSM6DSK320X | Beta | [Read this first](docs/READ_THIS_FIRST.pdf) |
-| `FLYWOOF405S_AIO` | Flywoo GOKU F405 ERVT, analog: Firefly16 and 18 1S Nano Baby V3 Analog | ICM42688P. Not test-flown: BMI270, MPU6000 | Beta | [Read this first](docs/READ_THIS_FIRST.pdf), plus the [GOKU checks](docs/FLYWOO_GOKU_F405.pdf) |
+| `BETAFPVG473_V2` | BETAFPV Matrix 1S 5IN1 II: Air65 II, Air75 II, Meteor65 Pro II, Meteor75 Pro II | BMI270. Not test-flown: ICM42688P, ICM42622P, LSM6DSK320X | Flown | [Read this first](docs/READ_THIS_FIRST.pdf) |
+| `FLYWOOF405S_AIO` | Flywoo GOKU F405 ERVT, analog: Firefly16 and 18 1S Nano Baby V3 Analog | ICM42688P. Not test-flown: BMI270, MPU6000 | Flown | [Read this first](docs/READ_THIS_FIRST.pdf), plus the [GOKU checks](docs/FLYWOO_GOKU_F405.pdf) |
 | `BETAFPVG473` | BETAFPV Matrix 1S 5IN1, first version, and Air 5IN1: Meteor75 Pro (not the older F4 one), Air75, Air65 Champion. Air65 Racing and Freestyle (Air 4IN1): not tried yet, see below | BMI270, ICM42688P | Pre beta | [Matrix, first version](docs/PRE_BETA_BETAFPVG473.pdf) |
 | `CRAZYBEE473` | Happymodel CrazyG473: Mobula6 2024 V3. Mobula8 UART ELRS V3 (X14): not tried yet, see below. Not the "Ultra" board from January 2027 | ICM42688P. LSM6DSV16X is the least proven | Pre beta | [CrazyG473](docs/PRE_BETA_CRAZYBEE473.pdf) |
 | `BETAFPVF4SX1280` | BETAFPV Cetus X with built-in ExpressLRS, light version. Radio on ExpressLRS 3.x | BMI270 | Pre beta | [Cetus X](docs/PRE_BETA_BETAFPVF4SX1280.pdf) |
 
+- **Flown** means it has been test-flown on that board, with the gyro that isn't marked as not test-flown.
 - **Pre beta** means not properly flown yet. The Cetus X only had a short hover test, and the other two have never been flown. Only try it if you can fix your drone yourself.
 - **Analog only.** `status` must say `OSD: MAX7456`. HD drones (O4, HDZero, Walksnail) don't work, even if the board name matches. No OSD line? Some boards only start that chip on battery: props off, VTX antenna on, and check again.
 - **Air 4IN1 and X14:** not tried yet, and the wiring is not checked. Only flash if the board name, the gyro and all pins match. If not, don't flash.
@@ -72,7 +73,7 @@ Scores are saved about a second after you have landed and disarmed. Wait a few s
 
 ## Install
 
-Follow the guide for your board from start to finish. For the two beta boards there is also a [short version](docs/SHORT_VERSION.pdf).
+Follow the guide for your board from start to finish. For the Matrix 1S 5IN1 II and the GOKU there is also a [short version](docs/SHORT_VERSION.pdf).
 
 - **Turn your radio off** before you flash, and leave it off until flashing is finished.
 - **Props off** until every check in the guide is done.
@@ -85,7 +86,7 @@ Follow the guide for your board from start to finish. For the two beta boards th
 
 Download [`make_your_logo.html`](logo-tool/make_your_logo.html) and open it in your browser. It turns a picture into a font for your drone, and your picture stays on your computer. Don't use the custom logo button in the Betaflight app, because it breaks the effects. Own logos are new and have only been tried on one drone so far.
 
-## Beta status
+## Good to know
 
 - Most tricks have been tested mainly in simulation. Expect missed tricks and false ones.
 - It is based on a development version of Betaflight (2026.6.0-alpha), not a stable release.

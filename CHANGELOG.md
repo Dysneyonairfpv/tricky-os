@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.3-beta
+## v1.3
 
 Builds `Dec 30 2026 / 23:12:00`, and `23:32:00` for the Cetus X.
 
@@ -12,7 +12,7 @@ Builds `Dec 30 2026 / 23:12:00`, and `23:32:00` for the Cetus X.
 - New spray when you fly backwards
 - The animations run faster near top speed and full rpm
 - Small clouds far away in the startup animation
-- More boards. Beta: Flywoo GOKU F405 analog. Pre beta: the first BETAFPV Matrix 1S 5IN1, Happymodel CrazyG473, and a light version for the BETAFPV Cetus X
+- More boards: Flywoo GOKU F405 analog. In pre beta: the first BETAFPV Matrix 1S 5IN1, Happymodel CrazyG473, and a light version for the BETAFPV Cetus X
 - The analog OSD is on by default
 - New guides, one for every board
 

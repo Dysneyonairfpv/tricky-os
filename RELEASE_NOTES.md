@@ -1,4 +1,4 @@
-## The Tricky OS v1.3 beta
+## The Tricky OS v1.3
 
 Three new tricks, your own logo at startup, new animations, and more boards.
 
@@ -6,8 +6,8 @@ Three new tricks, your own logo at startup, new animations, and more boards.
 
 | Board name | For | Folder in the zip |
 |---|---|---|
-| `BETAFPVG473_V2` | BETAFPV Matrix 1S 5IN1 II | 2, beta |
-| `FLYWOOF405S_AIO` | Flywoo GOKU F405 ERVT, analog | 2, beta |
+| `BETAFPVG473_V2` | BETAFPV Matrix 1S 5IN1 II | 2 |
+| `FLYWOOF405S_AIO` | Flywoo GOKU F405 ERVT, analog | 2 |
 | `BETAFPVG473` | BETAFPV Matrix 1S 5IN1, first version, and Air 5IN1 | 3, pre beta |
 | `CRAZYBEE473` | Happymodel CrazyG473 | 4, pre beta |
 | `BETAFPVF4SX1280` | BETAFPV Cetus X, light version | 5, pre beta |

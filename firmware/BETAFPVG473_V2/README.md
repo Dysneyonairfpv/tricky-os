@@ -1,6 +1,6 @@
 # BETAFPVG473_V2: BETAFPV Matrix 1S 5IN1 II
 
-**The Tricky OS v1.3 beta**
+**The Tricky OS v1.3**
 
 - **Drones:** Air65 II, Air75 II, Meteor65 Pro II, Meteor75 Pro II
 - **Gyro:** BMI270. Not test-flown: ICM42688P, ICM42622P, LSM6DSK320X

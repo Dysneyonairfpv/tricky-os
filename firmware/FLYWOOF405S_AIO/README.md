@@ -1,6 +1,6 @@
 # FLYWOOF405S_AIO: Flywoo GOKU F405 ERVT, analog
 
-**The Tricky OS v1.3 beta**
+**The Tricky OS v1.3**
 
 - **Drones:** Firefly16 and Firefly18 1S Nano Baby V3 Analog
 - **Gyro:** ICM42688P. Not test-flown: BMI270, MPU6000
