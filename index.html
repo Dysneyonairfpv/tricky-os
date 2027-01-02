@@ -30,7 +30,9 @@ const SITE = {
   kitProductsTag: "28056369", // the tag "Other products (opt-in)": people who also want your other products
   // Your Ko-fi page, like "https://ko-fi.com/yourname". Empty: no tip buttons on the site.
   kofi: "https://ko-fi.com/dysneyfpv",
-  contactEmail: "Dysney.fpv@gmail.com"    // shown in the privacy note, for people who want their data deleted
+  contactEmail: "Dysney.fpv@gmail.com",   // shown in the privacy note, for people who want their data deleted
+  // The key from web3forms.com, for the two forms (feedback and compatibility). The key is not a secret. Empty: the forms open the visitor's own email app, with a mail to contactEmail.
+  formKey: "3d5cb03f-c285-4e8a-90eb-ec8232de416f"
 };
 </script>
 <style>
@@ -89,6 +91,10 @@ dl dt{font-weight:750}
 label{display:block;font-weight:750;margin-bottom:.5rem}
 textarea,input[type=email]{width:100%;font:500 .9375rem/1.45 ui-monospace,Menlo,Consolas,monospace;padding:1rem;border:3px solid #000;background:#fff;color:#000}
 textarea{min-height:13rem;resize:vertical}
+.mail{color:#000;background:#fff;border:3px solid #000;padding:clamp(1.2rem,3vw,2.2rem);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2rem;margin-top:1.8rem}.mail>*{min-width:0}
+.mail .w{grid-column:1/-1}.mail input:not([type=checkbox]),.mail select{width:100%;min-height:3.4rem;font:500 1rem/1.4 Archivo,sans-serif;padding:.8rem;border:3px solid #000;border-radius:0;background:#fff;color:#000}
+.mail textarea{min-height:8rem}.mail textarea:not([name*=output]){font-family:Archivo,sans-serif;font-size:1rem}.mail label i{font-style:normal;font-weight:500}.mail p{margin:0}.mail .said{font-weight:650}.mail .said:empty{display:none}
+.mail .said[data-v=ok]{background:var(--green);border:3px solid #000;padding:1rem 1.2rem}.mail .said[data-v=no]{background:var(--red);color:#fff;border:3px solid #000;padding:1rem 1.2rem}.mail .said a{color:inherit}.mail .pot{display:none}.mail :focus-visible,.feed-t :focus-visible{outline-color:var(--blue)}
 textarea::placeholder{color:#5a5a5a}
 .verdict{margin-top:1rem;padding:1.1rem 1.3rem;border:3px solid #000;background:#fff;color:#000}
 .verdict strong{display:block;font:400 1.5rem/1.2 Tricky;margin-bottom:.4rem}
@@ -213,7 +219,7 @@ details{margin-top:1.5rem;max-width:62ch}summary{cursor:pointer;font-weight:750}
 .topic[open]>summary{position:sticky;top:0;z-index:5;padding-block:.8rem;border-bottom:3px solid currentColor}
 .topic[open]>summary p{display:none}.topic[open]>summary h2{margin:0}
 .topic>section{padding-top:clamp(1.8rem,4vw,3.5rem)}
-.see-t,.news-t,.get-t{--bg:var(--amber);color:#000}.tricks-t,.how-t,.own-t,.story-t{--bg:#fff;color:#000}.offs-t,.install-t{--bg:#000}.offs-t+.topic{border-color:#000}
+.see-t,.news-t,.get-t{--bg:var(--amber);color:#000}.tricks-t,.how-t,.own-t,.story-t,.feed-t,.ask-t{--bg:#fff;color:#000}.offs-t,.install-t{--bg:#000}.offs-t+.topic{border-color:#000}
 .pre-t{--bg:var(--pink);color:#000}.pre-t>summary{border-top:1.5rem solid;border-image:repeating-linear-gradient(-45deg,#000 0 1.1rem,var(--amber) 1.1rem 2.2rem) 24}
 .pre-t[open]>summary{border-top-width:.8rem;border-bottom:0}
 footer{background:#000;padding:3rem var(--pad);font-size:.9375rem}
@@ -221,6 +227,7 @@ footer p+p{margin-top:.7rem}footer nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6
 #note{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#fff;color:#000;border:3px solid #000;padding:.9rem 1.2rem;width:min(90vw,30rem);font-weight:600;z-index:9}
 [hidden]{display:none!important}
 @media(max-width:52rem){
+ .mail{grid-template-columns:minmax(0,1fr)}
  .hero .row,.see .wrap,.check .wrap,.beta .wrap,.pre .wrap,.own .wrap,.place .wrap,.offs .two{grid-template-columns:minmax(0,1fr)}
  .boards li,.bnfs li,.how .steps,.how .tells>dl>div{grid-template-columns:minmax(0,1fr)}
  .place th,.place td{padding:.7rem .6rem;font-size:.9375rem;overflow-wrap:break-word}.place thead th{font-size:1.05rem}
@@ -377,9 +384,30 @@ footer p+p{margin-top:.7rem}footer nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6
         <li><div><strong>Mobula6 2024 V2</strong></div><div><strong>SuperX, F411</strong></div><div></div></li>
       </ul></section>
     </div>
-    <p>Is your drone not in the list? Paste its text in the check above. If it doesn't match, don't flash.</p>
+    <p>Is your drone not in the list? Paste its text in the check above. If it doesn't match, don't flash. You can <a href="#compatibility">ask if your board can run it</a>.</p>
   </div>
 </div></section></details>
+
+<details class="topic ask-t" id="compatibility"><summary><div class="bar"><h2>Can my board run it?</h2><p>Your FC or AIO isn't in the list? Ask for it here.</p></div></summary>
+<section><div class="wrap">
+    <p>Tell me which flight controller or AIO you have, and I'll look at whether the Tricky OS can work on it. It needs an analog OSD chip. Don't flash anything in the meantime.</p>
+    <form class="mail" data-subject="Tricky OS compatibility request">
+      <div><label for="a1">Brand and model of the board or drone</label><input id="a1" name="Board or drone" required maxlength="200"></div>
+      <div><label for="a2">Video system</label><select id="a2" name="Video" required><option value="">Choose one</option><option>Analog</option><option>DJI</option><option>Walksnail</option><option>HDZero</option><option>I don't know</option></select></div>
+      <div><label for="a3">Shop link <i>(optional)</i></label><input id="a3" type="url" name="Shop link" placeholder="https://" maxlength="500"></div>
+      <div><label for="a4">Your email, so I can answer</label><input id="a4" type="email" name="email" required autocomplete="email"></div>
+      <div class="w"><label for="a5">What the board says <i>(optional, but it helps most)</i></label>
+        <p style="margin-bottom:.7rem">Props off, connect USB, and type <code>version</code>, <code>status</code> and <code>resource</code> in the CLI of the Betaflight app. Paste the answers here. What you pasted in the board check is filled in for you.</p>
+        <textarea id="a5" name="CLI output" spellcheck="false" autocomplete="off" maxlength="40000" placeholder="board_name: …&#10;GYRO …&#10;OSD: …&#10;resource MOTOR 1 …"></textarea></div>
+      <div class="w"><label for="a6">Anything else? <i>(optional)</i></label><textarea id="a6" name="Message" maxlength="5000"></textarea></div>
+      <p class="w">Never share your bind phrase or <code>expresslrs_uid</code>. They belong to the link with your radio. Lines with them are taken out before sending.</p>
+      <input class="pot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="w said" role="status"></p>
+      <div class="w"><button class="btn">Send my request</button></div>
+      <p class="w" data-how></p>
+    </form>
+    <details><summary>What happens with your message</summary><p data-priv></p></details>
+  </div></section></details>
 
 <details class="topic get-t" id="download"><summary><div class="bar"><h2>Download</h2><p>Every board has its own file. Check your board first.</p></div></summary>
 <section class="get"><div class="wrap">
@@ -388,7 +416,7 @@ footer p+p{margin-top:.7rem}footer nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6
     <ul class="boards" id="boardsBeta"></ul></div>
   <div class="group p"><div class="tape"></div><header><h3>Pre beta</h3><p>None of these three boards has had a full test flight with the Tricky OS. Only try it if you can fix your drone yourself, and follow the guide for your board. Tap a board name to go to the last check before the download.</p></header>
     <ul class="boards" id="boardsPre"></ul></div>
-  <p style="margin-top:1.5rem">Every board needs an analog OSD. Digital versions (O4, HDZero, Walksnail) don't work, even if the board name matches. Is your board not here, or are you not sure? Don't flash.</p>
+  <p style="margin-top:1.5rem">Every board needs an analog OSD. Digital versions (O4, HDZero, Walksnail) don't work, even if the board name matches. Is your board not here, or are you not sure? Don't flash, and <a href="#compatibility">ask if it can work</a>.</p>
   <h3 class="all">Everything in one zip</h3>
   <p>The firmware for all boards, the font, the guides and the logo page.</p>
   <div class="acts" style="margin-top:1.2rem">
@@ -493,9 +521,10 @@ footer p+p{margin-top:.7rem}footer nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6
       <li>Accelerometer on, or tricks won't count.</li>
     </ul>
     <p style="margin:1.5rem 0">Missed a trick or found a bug? Goggle video helps most. Add your drone, your gyro, and the CPU LOAD and OSD MAX US from the stats after a flight.</p>
-    <a class="btn" data-gh="/issues" href="#top">Report it on GitHub</a>
+    <a class="btn" href="#feedback">Send your feedback</a>
+    <p style="margin-top:1.2rem">Rather do it in public? <a data-gh="/issues" href="#top">Report it on GitHub</a>.</p>
     <h3 style="margin-top:2.5rem">Is your board not in the list?</h3>
-    <p style="margin-top:.5rem"><a href="docs/WHAT_TO_SEND_ME.pdf">This guide</a> shows which texts from your drone I need to see if it can work. Everyone can read what you post on GitHub, so first delete every line that starts with <code>set expresslrs_uid</code>. It belongs to the link with your radio.</p>
+    <p style="margin-top:.5rem"><a href="#compatibility">Ask if it can work</a>.</p>
   </div>
   <div class="log">
     <h3>New in v1.3, built 30 December 2026</h3>
@@ -519,6 +548,29 @@ footer p+p{margin-top:.7rem}footer nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6
     </ul></details>
   </div>
 </div></section></details>
+
+<details class="topic feed-t" id="feedback"><summary><div class="bar"><h2>Tell me how it went</h2><p>Tested it? Send me your feedback, also if everything works.</p></div></summary>
+<section><div class="wrap">
+    <p>Every test helps, most of all on the pre beta boards. Only the first three are needed. Fill in the rest if you know it.</p>
+    <form class="mail" data-subject="Tricky OS feedback">
+      <div><label for="f1">Board name</label><select id="f1" name="Board name" required><option value="">Choose one</option><option>BETAFPVG473_V2</option><option>FLYWOOF405S_AIO</option><option>BETAFPVG473</option><option>CRAZYBEE473</option><option>BETAFPVF4SX1280</option><option>Another one</option></select></div>
+      <div><label for="f2">How did it go?</label><select id="f2" name="Result" required><option value="">Choose one</option><option>Everything works</option><option>It flies, but something is off</option><option>It doesn't work</option><option>I stopped before flying</option></select></div>
+      <div class="w"><label for="f3">What happened?</label><textarea id="f3" name="Message" required maxlength="5000" placeholder="Which tricks scored, which were missed, what looked wrong"></textarea></div>
+      <div><label for="f4">Drone <i>(optional)</i></label><input id="f4" name="Drone" maxlength="200"></div>
+      <div><label for="f5">Gyro <i>(optional)</i></label><input id="f5" name="Gyro" placeholder="From status in the CLI" maxlength="60"></div>
+      <div><label for="f6">Version and build time <i>(optional)</i></label><input id="f6" name="Version" placeholder="From version in the CLI" maxlength="120"></div>
+      <div><label for="f7">Motors after landing <i>(optional)</i></label><select id="f7" name="Motors"><option value="">Choose one</option><option>Normal</option><option>Hotter than before</option><option>Too hot to touch</option></select></div>
+      <div><label for="f8">CPU LOAD <i>(optional)</i></label><input id="f8" name="CPU LOAD" placeholder="From the stats after a flight" maxlength="40"></div>
+      <div><label for="f9">OSD MAX US <i>(optional)</i></label><input id="f9" name="OSD MAX US" placeholder="From the stats after a flight" maxlength="40"></div>
+      <div><label for="f10">Link to goggle video <i>(optional)</i></label><input id="f10" type="url" name="Video link" placeholder="https://" maxlength="500"></div>
+      <div><label for="f11">Your email, if you want an answer <i>(optional)</i></label><input id="f11" type="email" name="email" autocomplete="email"></div>
+      <input class="pot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="w said" role="status"></p>
+      <div class="w"><button class="btn">Send my feedback</button></div>
+      <p class="w" data-how></p>
+    </form>
+    <details><summary>What happens with your message</summary><p data-priv></p></details>
+  </div></section></details>
 
 <details class="topic news-t" id="updates"><summary><div class="bar"><h2>Hear about new versions</h2><p>Get an email when there's a new version.</p></div></summary>
 <section class="news"><div class="wrap">
@@ -608,6 +660,37 @@ const $=s=>document.querySelector(s);
   document.querySelectorAll('.topic>summary').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement,was=d.open;
     requestAnimationFrame(()=>{const y=d.getBoundingClientRect().top;if(y<0||(!was&&y>innerHeight*.5))d.scrollIntoView({behavior:was?'instant':'smooth'})})}));
 })();
+/* the feedback and compatibility forms */
+const scrub=t=>t.split(/\r?\n/).filter(l=>!/expresslrs_uid|bind(ing)?[ _-]?phrase/i.test(l)).join('\n');
+document.querySelectorAll('form.mail').forEach(f=>{
+  const said=f.querySelector('.said'),btn=f.querySelector('button'),key=SITE.formKey,to=SITE.contactEmail;
+  const say=(v,t,link)=>{said.dataset.v=v;said.textContent=t;if(link){const a=document.createElement('a');a.href='mailto:'+to;a.textContent=to;said.append(' ',a)}};
+  f.querySelector('[data-how]').textContent=key?'':'The button opens your own email app with everything filled in. Press send there.';
+  const pr=f.parentElement.querySelector('[data-priv]');
+  pr.textContent=key?'Your message goes to Dysney.FPV by email, and is only used to answer you and to improve the Tricky OS. It is sent by Web3Forms, a form service in India, which can keep a copy for up to three years. To see or delete your message, write to ':'Your message goes to Dysney.FPV by email, and is only used to answer you and to improve the Tricky OS. To have it deleted, write to ';
+  const m=document.createElement('a');m.href='mailto:'+to;m.textContent=to;pr.append(m,'.');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); if(btn.disabled)return;
+    const d={};for(const[k,v]of new FormData(f)){const t=scrub(String(v)).trim();if(t&&k!=='botcheck')d[k]=t}
+    const what=d['Board or drone']||d['Board name'],subject=f.dataset.subject+': '+what.replace(/\s+/g,' ');
+    if(!key){
+      /* mail links can't hold much text: keep the lines that matter */
+      if(d['CLI output'])d['CLI output']=d['CLI output'].split('\n').filter(l=>/board|gyro|osd|acc|betaflight|resource (motor|gyro|osd|rx_spi)/i.test(l)).join('\n').slice(0,1100);
+      const body=Object.entries(d).map(([k,v])=>k+': '+(v.includes('\n')?'\n':'')+v).join('\n');
+      location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.slice(0,1800));
+      return say('ok','Your email app should be open now. Press send there. Nothing opened? Write to',1);
+    }
+    btn.disabled=true;say('','Sending…');
+    try{
+      const x=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject,...d,botcheck:f.elements.botcheck.checked})});
+      const j=await x.json(); if(!x.ok||!j.success)throw 0;
+      f.reset();say('ok','Sent. Thank you!');
+    }catch{say('no','It was not sent. Your text is still here, so try again, or write to',1)}
+    btn.disabled=false;
+  });
+});
+/* text from the board check goes along to the request */
+document.querySelector('#compatibility').addEventListener('toggle',e=>{const a=$('#a5'),c=$('#cli').value;if(e.target.open&&c.trim()&&!a.value.trim())a.value=scrub(c)});
 /* links to the GitHub repo */
 (()=>{
   let r=SITE.repo; const h=location.hostname;
@@ -706,7 +789,7 @@ const BOARDS={
     gyros:['BMI270'],pins:{'MOTOR 1':'B08','MOTOR 2':'A00','MOTOR 3':'B10','MOTOR 4':'B07','GYRO_CS 1':'A04','OSD_CS 1':'B12','RX_SPI_CS 1':'A15'},
     note:'Your radio must run ExpressLRS 3.x. On 2.x or 4.x it won\'t connect.'}
 };
-const uniq=a=>[...new Set(a)], SEND=[['What to send me','docs/WHAT_TO_SEND_ME.pdf']];
+const uniq=a=>[...new Set(a)], SEND=[['Ask if it can work','#compatibility']];
 /* returns [state, title, text, links] */
 function checkBoard(raw){
   const s=raw.toUpperCase(),all=re=>[...s.matchAll(re)].map(m=>m[1]);
