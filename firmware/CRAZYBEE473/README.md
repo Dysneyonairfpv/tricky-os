@@ -2,7 +2,7 @@
 
 **The Tricky OS v1.3 pre beta**
 
-> **Pre beta.** Nobody has flown this board with the Tricky OS yet. A mistake in the firmware can make your drone spin up, flip, fly away or drop out of the air. Only flash it if you can fix your drone yourself, at your own risk.
+> **Pre beta.** Nobody has flown this board with the Tricky OS yet. I don't have this flight controller, so I have no way to flight-test it. A mistake in the firmware can make your drone spin up, flip, fly away or drop out of the air. Only flash it if you can fix your drone yourself, at your own risk.
 
 - **Drones:** Mobula6 2024 V3
 - **Mobula8 UART ELRS V3 (X14):** not tried yet, and the wiring is not checked. Only flash if the board name, the gyro and all pins match. If not, don't flash.

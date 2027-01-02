@@ -2,7 +2,7 @@
 
 **The Tricky OS v1.3 pre beta**
 
-> **Pre beta.** Nobody has flown this board with the Tricky OS yet. A mistake in the firmware can make your drone spin up, flip, fly away or drop out of the air. Only flash it if you can fix your drone yourself, at your own risk.
+> **Pre beta.** Nobody has flown this board with the Tricky OS yet. I don't have this flight controller, so I have no way to flight-test it. A mistake in the firmware can make your drone spin up, flip, fly away or drop out of the air. Only flash it if you can fix your drone yourself, at your own risk.
 
 - **Drones:** Meteor75 Pro (not the older F4 one), Air75, Air65 Champion
 - **Air65 Racing and Freestyle (Air 4IN1):** not tried yet, and the wiring is not checked. Only flash if the board name, the gyro and all pins match. If not, don't flash.

@@ -1,4 +1,4 @@
-# THE TRICKY OS V1.3 BETA, commands to paste in the CLI
+# THE TRICKY OS V1.3, commands to paste in the CLI
 # For: BETAFPV Matrix 1S 5IN1 II and Flywoo GOKU F405 (analog)
 # The PDF in this folder says when to use each block, follow it step by step.
 # Copy ONE block at a time, only the lines without a #. "save" restarts the drone.

@@ -12,7 +12,7 @@ Three new tricks, your own logo at startup, new animations, and more boards.
 | `CRAZYBEE473` | Happymodel CrazyG473 | 4, pre beta |
 | `BETAFPVF4SX1280` | BETAFPV Cetus X, light version | 5, pre beta |
 
-Pre beta means not properly flown yet: the Cetus X only had a short hover test, the other two have never been flown. Analog OSD only, HD drones don't work.
+Pre beta means not properly flown yet: the Cetus X only had a short hover test, the other two have never been flown. I don't have those two flight controllers, so I have no way to flight-test them. Analog OSD only, HD drones don't work.
 
 ### Install
 Download the zip below and start with `READ THIS FIRST.pdf` in folder 1. Pre beta boards have their own guide in their folder. Props off, save your own `diff all` first, and turn your radio off before you flash.

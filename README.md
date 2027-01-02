@@ -22,7 +22,7 @@ Connect USB, open the CLI in the Betaflight app and type `version`, then `status
 | `BETAFPVF4SX1280` | BETAFPV Cetus X with built-in ExpressLRS, light version. Radio on ExpressLRS 3.x | BMI270 | Pre beta | [Cetus X](docs/PRE_BETA_BETAFPVF4SX1280.pdf) |
 
 - **Flown** means it has been test-flown on that board, with the gyro that isn't marked as not test-flown.
-- **Pre beta** means not properly flown yet. The Cetus X only had a short hover test, and the other two have never been flown. Only try it if you can fix your drone yourself.
+- **Pre beta** means not properly flown yet. The Cetus X only had a short hover test, and the other two have never been flown: I don't have those two flight controllers, so I have no way to flight-test them. Only try it if you can fix your drone yourself.
 - **Analog only.** `status` must say `OSD: MAX7456`. HD drones (O4, HDZero, Walksnail) don't work, even if the board name matches. No OSD line? Some boards only start that chip on battery: props off, VTX antenna on, and check again.
 - **Air 4IN1 and X14:** not tried yet, and the wiring is not checked. Only flash if the board name, the gyro and all pins match. If not, don't flash.
 - **Another gyro than in the table, or no gyro name:** stop, don't flash.
@@ -84,7 +84,7 @@ Follow the guide for your board from start to finish. For the Matrix 1S 5IN1 II 
 
 ## Your own logo
 
-Download [`make_your_logo.html`](logo-tool/make_your_logo.html) and open it in your browser. It turns a picture into a font for your drone, and your picture stays on your computer. Don't use the custom logo button in the Betaflight app, because it breaks the effects. Own logos are new and have only been tried on one drone so far.
+Download [`make_your_logo.html`](logo-tool/make_your_logo.html) and open it in your browser. It turns a picture into a font for your drone, and your picture stays on your computer. **Only use fonts and logos made here:** the font from the download, or your own from this logo page. Other fonts, other logo tools and the custom logo button in the Betaflight app break the animations. Own logos are new and have only been tried on one drone so far.
 
 ## Good to know
 
